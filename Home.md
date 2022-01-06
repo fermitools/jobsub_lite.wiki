@@ -7,7 +7,7 @@ jobsub_lite is a wrapper for Condor job submission, intended to be backwards com
 
 ### jobsub_submit
  
- usage: jobsub_submit [-h] [-c APPEND_CONDOR_REQUIREMENTS]
+   usage: jobsub_submit [-h] [-c APPEND_CONDOR_REQUIREMENTS]
                      [--blacklist BLACKLIST] [-r R] [-i I] [-t T]
                      [--cmtconfig CMTCONFIG] [--cpu CPU] [--dag DAG]
                      [--dataset_definition DATASET_DEFINITION] [--debug DEBUG]
@@ -26,41 +26,41 @@ jobsub_lite is a wrapper for Condor job submission, intended to be backwards com
                      [--use-pnfs-dropbox] [--verbose] [--devserver]
                      [executable] ...
 
- positional arguments:
-    executable            executable for job to run
-    exe_arguments         arguments to executable
-
- optional arguments:
-  -h, --help            show this help message and exit
-  -c APPEND_CONDOR_REQUIREMENTS, --append_condor_requirements APPEND_CONDOR_REQUIREMENTS
+   positional arguments:
+      executable            executable for job to run
+      exe_arguments         arguments to executable
+  
+   optional arguments:
+    -h, --help            show this help message and exit
+    -c APPEND_CONDOR_REQUIREMENTS, --append_condor_requirements APPEND_CONDOR_REQUIREMENTS
                         append condor requirements
-  --blacklist BLACKLIST
+    --blacklist BLACKLIST
                         enusure that jobs do not land at these sites
-  -r R                  Experiment release version
-  -i I                  Experiment release dir
-  -t T                  Experiment test release dir
-  --cmtconfig CMTCONFIG
+    -r R                  Experiment release version
+    -i I                  Experiment release dir
+    -t T                  Experiment test release dir
+    --cmtconfig CMTCONFIG
                         Set up minervasoft release built with cmt
                         configuration. default is $CMTCONFIG
-  --cpu CPU             request worker nodes have at least NUMBER cpus
-  --dag DAG             submit and run a dagNabbit input file
-  --dataset_definition DATASET_DEFINITION
+    --cpu CPU             request worker nodes have at least NUMBER cpus
+    --dag DAG             submit and run a dagNabbit input file
+    --dataset_definition DATASET_DEFINITION
                         SAM dataset definition used in a Directed Acyclic
                         Graph (DAG)
-  --debug DEBUG         Turn on debugging
-  --disk DISK           Request worker nodes have at least NUMBER[UNITS] of
+    --debug DEBUG         Turn on debugging
+    --disk DISK           Request worker nodes have at least NUMBER[UNITS] of
                         disk space. If UNITS is not specified default is 'KB'
                         (a typo in earlier versions said that default was
                         'MB', this was wrong). Allowed values for UNITS are
                         'KB','MB','GB', and 'TB'
-  -d tag dir            -d <tag> <dir> Writable directory $CONDOR_DIR_<tag>
+    -d tag dir            -d <tag> <dir> Writable directory $CONDOR_DIR_<tag>
                         will exist on the execution node. After job
                         completion, its contents will be moved to <dir>
                         automatically Specify as many <tag>/<dir> pairs as you
                         need.
-  --email-to EMAIL_TO   email address to send job reports/summaries to
+    --email-to EMAIL_TO   email address to send job reports/summaries to
                         (default is $USER@fnal.gov)
-  -e ENVIRONMENT, --environment ENVIRONMENT
+    -e ENVIRONMENT, --environment ENVIRONMENT
                         -e ADDED_ENVIRONMENT exports this variable with its
                         local value to worker node environment. For example
                         export FOO='BAR'; jobsub -e FOO <more stuff>
@@ -70,7 +70,7 @@ jobsub_lite is a wrapper for Condor job submission, intended to be backwards com
                         which sets the value of $VAR to 'VAL' in the worker
                         environment. The -e option can be used as many times
                         in one jobsub_submit invocation as desired.
-  --expected-lifetime EXPECTED_LIFETIME
+    --expected-lifetime EXPECTED_LIFETIME
                         'short'|'medium'|'long'|NUMBER[UNITS] Expected
                         lifetime of the job. Used to match against resources
                         advertising that they have REMAINING_LIFETIME seconds
@@ -88,27 +88,27 @@ jobsub_lite is a wrapper for Condor job submission, intended to be backwards com
                         for 'short','medium',and 'long' are configurable by
                         Grid Operations, they currently are '3h' , '8h' , and
                         '85200s' but this may change in the future.
-  -f INPUT_FILE         INPUT_FILE at runtime, INPUT_FILE will be copied to
+    -f INPUT_FILE         INPUT_FILE at runtime, INPUT_FILE will be copied to
                         directory $CONDOR_DIR_INPUT on the execution node.
                         Example :-f /grid/data/minerva/my/input/file.xxx will
                         be copied to $CONDOR_DIR_INPUT/file.xxx Specify as
                         many -f INPUT_FILE_1 -f INPUT_FILE_2 args as you need.
                         To copy file at submission time instead of run time,
                         use -f dropbox://INPUT_FILE to copy the file.
-  --generate-email-summary
+    --generate-email-summary
                         generate and mail a summary report of
                         completed/failed/removed jobs in a DAG
-  -G GROUP, --group GROUP
+    -G GROUP, --group GROUP
                         Group/Experiment/Subgroup for priorities and
                         accounting
-  -L LOG_FILE, --log_file LOG_FILE
+    -L LOG_FILE, --log_file LOG_FILE
                         Log file to hold log output from job.
   -l LINES, --lines LINES
                         Lines to append to the job file.
-  -Q, --mail_never      never send mail about job results (default)
-  --mail_on_error       never send mail about job results (default)
-  --mail_always         never send mail about job results (default)
-  --maxConcurrent MAXCONCURRENT
+    -Q, --mail_never      never send mail about job results (default)
+    --mail_on_error       never send mail about job results (default)
+    --mail_always         never send mail about job results (default)
+    --maxConcurrent MAXCONCURRENT
                         max number of jobs running concurrently at given time.
                         Use in conjunction with -N option to protect a shared
                         resource. Example: jobsub -N 1000 -maxConcurrent 20
@@ -126,34 +126,34 @@ jobsub_lite is a wrapper for Condor job submission, intended to be backwards com
                         each individual job will have a unique and sequential
                         $JOBSUBJOBSECTION. Scripts may need modification to
                         take this into account
-  --memory MEMORY       Request worker nodes have at least NUMBER[UNITS] of
+    --memory MEMORY       Request worker nodes have at least NUMBER[UNITS] of
                         memory. If UNITS is not specified default is 'MB'.
                         Allowed values for UNITS are 'KB','MB','GB', and 'TB'
-  -N N                  submit N copies of this job. Each job will have access
+    -N N                  submit N copies of this job. Each job will have access
                         to the environment variable $PROCESS that provides the
                         job number (0 to NUM-1), equivalent to the number
                         following the decimal point in the job ID (the '2' in
                         134567.2).
-  -n, --no_submit       generate condor_command file but do not submit
-  --OS OS               specify OS version of worker node. Example --OS=SL5
+    -n, --no_submit       generate condor_command file but do not submit
+    --OS OS               specify OS version of worker node. Example --OS=SL5
                         Comma seperated list '--OS=SL4,SL5,SL6' works as well
                         . Default is any available OS
-  --overwrite_condor_requirements OVERWRITE_CONDOR_REQUIREMENTS
+    --overwrite_condor_requirements OVERWRITE_CONDOR_REQUIREMENTS
                         overwrite default condor requirements with supplied
                         requirements
-  --resource-provides RESOURCE_PROVIDES
+    --resource-provides RESOURCE_PROVIDES
                         request specific resources by changing condor jdf
                         file. For example: --resource-provides=CVMFS=OSG will
                         add +DESIRED_CVMFS="OSG" to the job classad attributes
                         and '&&(CVMFS=="OSG")' to the job requirements
-  --role ROLE           VOMS Role for priorities and accounting
-  --site SITE           submit jobs to these (comma-separated) sites
-  --subgroup SUBGROUP   Subgroup for priorities and accounting. See
+    --role ROLE           VOMS Role for priorities and accounting
+    --site SITE           submit jobs to these (comma-separated) sites
+    --subgroup SUBGROUP   Subgroup for priorities and accounting. See
                         https://cdcvs.fnal.gov/redmine/projects/jobsub/wiki/
                         Jobsub_submit#Groups-Subgroups-Quotas-Priorities for
                         more documentation on using --subgroup to set job
                         quotas and priorities
-  --tar_file_name TAR_FILE_NAME
+    --tar_file_name TAR_FILE_NAME
                         d dropbox://PATH/TO/TAR_FILE
                         tardir://PATH/TO/DIRECTORY specify TAR_FILE or
                         DIRECTORY to be transferred to worker node. TAR_FILE
@@ -165,15 +165,15 @@ jobsub_lite is a wrapper for Condor job submission, intended to be backwards com
                         be in the same directory as $INPUT_TAR_FILE.
                         Successive --tar_file_name options will be in
                         $INPUT_TAR_FILE_1, $INPUT_TAR_FILE_2, etc.
-  --tarball-exclusion-file TARBALL_EXCLUSION_FILE
+    --tarball-exclusion-file TARBALL_EXCLUSION_FILE
                         File with patterns to exclude from tarffile creation
-  --timeout TIMEOUT     kill user job if still running after NUMBER[UNITS] of
+    --timeout TIMEOUT     kill user job if still running after NUMBER[UNITS] of
                         time . UNITS may be `s' for seconds (the default), `m'
                         for minutes, `h' for hours or `d' h for days.
-  --use-cvmfs-dropbox   use cvmfs for dropbox (default is pnfs)
-  --use-pnfs-dropbox    use cvmfs for dropbox (default is pnfs)
-  --verbose             dump internal state of program (useful for debugging)
-  --devserver           Use jobsubdevgpvm01 etc. to submit
+    --use-cvmfs-dropbox   use cvmfs for dropbox (default is pnfs)
+    --use-pnfs-dropbox    use cvmfs for dropbox (default is pnfs)
+    --verbose             dump internal state of program (useful for debugging)
+    --devserver           Use jobsubdevgpvm01 etc. to submit
  
 ### jobsub_q
 
