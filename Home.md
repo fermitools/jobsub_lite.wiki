@@ -178,6 +178,7 @@ jobsub_lite is a wrapper for Condor job submission, intended to be backwards com
 
 ### jobsub_q
 
+```
  jobsub_q  [general-opts] [output-opts] [analyze-opts]
     [general-opts] are 
          -submitter owner
@@ -246,6 +247,7 @@ jobsub_lite is a wrapper for Condor job submission, intended to be backwards com
 	-nouserprios		 Don't consider user priority during analysis (default)
 	-reverse-analyze	 Analyze Machine requirements against jobs
 	-verbose		 Show progress and machine names in results
+```
 
 ## jobsub_transfer_data
 
