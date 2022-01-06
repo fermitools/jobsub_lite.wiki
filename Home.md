@@ -6,7 +6,7 @@ jobsub_lite is a wrapper for Condor job submission, intended to be backwards com
 ## Commands
 
 ### jobsub_submit
- 
+```
    usage: jobsub_submit [-h] [-c APPEND_CONDOR_REQUIREMENTS]
                      [--blacklist BLACKLIST] [-r R] [-i I] [-t T]
                      [--cmtconfig CMTCONFIG] [--cpu CPU] [--dag DAG]
@@ -174,7 +174,8 @@ jobsub_lite is a wrapper for Condor job submission, intended to be backwards com
     --use-pnfs-dropbox    use cvmfs for dropbox (default is pnfs)
     --verbose             dump internal state of program (useful for debugging)
     --devserver           Use jobsubdevgpvm01 etc. to submit
- 
+```
+
 ### jobsub_q
 
  jobsub_q  [general-opts] [output-opts] [analyze-opts]
