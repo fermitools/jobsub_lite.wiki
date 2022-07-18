@@ -4,5 +4,5 @@ login_setup for a given campaign to test.   It also needs to be a login_setup be
 point at a different launch host.
 
 So in the POMS menu, under Configure Work, choose "Compose Login Setup"; pick one of your existing
-ones and clone it with the double-file icon: <span style="font-family: FontAwesome"> &#xf0c5;</span>
+ones and clone it with the double-file icon: <span style="font-family: Font Awesome 5 Free"> &#xf0c5;</span>
 
