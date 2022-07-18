@@ -30,11 +30,12 @@ Or for analysis campaigns:
 
 * `htgettoken --nokerberos --nooidc -r production -i %(experiment)s --vaulttokeninfile=$UPLOADS/bt_%(experiment)s_Analysis_%(experimenter)s -a fermicloud543.fnal.gov`
 
-Note that you'll want to add `-e IFDH_TOKEN_ENABLE` and `-e IFDH_PROXY_ENABLE` to your submit arguments so that we use tokens
-for ifdh within the job as well. 
-
+X
 Note that if you're running on the development POMS instance (fermicloud210.fnal.gov) you can omit the last three items,
 as they are already done for you.
 
-Also note that analysis users will need to upload a vault token, using the latest poms_client `./upload_file --vaulttoken` script, 
+setup -j ifdhc v2_6_6, -j ifdhc_config v2_6_6; unset X509_USER_PROXY; export IFDH_CP_MAXRETRIES=2; export JOBSUB_CLIENT_DIR=/opt/jobsub_lite/bin
+
+Also note that analysis users will need to upload a vault token, using the latest poms_client upload file script:
+`./upload_file --vaulttoken`  
 which you can download here: https://cdcvs.fnal.gov/redmine/projects/prod_mgmt_db/repository/revisions/develop/raw/poms_client/bin/upload_file
