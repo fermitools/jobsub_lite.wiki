@@ -4,5 +4,26 @@ login_setup for a given campaign to test.   It also needs to be a login_setup be
 point at a different launch host.
 
 So in the POMS menu, under Configure Work, choose "Compose Login Setup"; pick one of your existing
-ones and clone it with the double-file icon: <span style="font-family: Font Awesome 5 Free"> &#xf0c5;</span>
+ones and clone it with the coppy icon: 
+![copy_icon](https://user-images.githubusercontent.com/254807/179551982-b8168ccc-e19b-4df7-a588-4489fa093a25.png)
+This should give you an edit window that lets you set the **Host** to `fifeutilgpvm02.fnal.gov`
+and add / change setup items, which are all on one continuous line of shell script.  To whatever you had you should
+append the following items, separated by semicolons.
 
+* `unsetup -j jobsub_client` to use the RPM-installed jobsub_lite instead
+* `unset X509_USER_PROXY` to not use your production proxy
+* `export BEARER_TOKEN_FILE=/tmp/token$$` to make a fresh token for the submit
+* `export _condor_SEC_CREDENTIAL_STORER=/bin/true` to not call condor_vault_storer (the production token push did this for you)
+* `export IFDH_TOKEN_ENABLE=1` to enable ifdh using tokens
+* `export IFDH_PROXY_ENABLE=0` to disable ifdh using proxies
+
+And then for production campaigns:
+
+* `htgettoken --nokerberos --nooidc -r production -i %(experiment)s --credkey=%(experiment)spro/managedtokens/fifeutilgpvm01.fnal.gov" -a fermicloud543.fnal.gov`
+
+Or for analysis campaigns:
+
+* `htgettoken --nokerberos --nooidc -r production -i %(experiment)s --vaulttokeninfile=$UPLOADS/bt_%(experiment)s_Analysis_%(experimenter)s -a fermicloud543.fnal.gov`
+
+Note that you'll want to add `-e IFDH_TOKEN_ENABLE` and `-e IFDH_PROXY_ENABLE` to your submit arguments so that we use tokens
+for ifdh within the job as well. 
