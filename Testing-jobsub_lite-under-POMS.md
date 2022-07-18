@@ -6,8 +6,12 @@ point at a different launch host.
 So in the POMS menu, under Configure Work, choose "Compose Login Setup"; pick one of your existing
 ones and clone it with the coppy icon: 
 ![copy_icon](https://user-images.githubusercontent.com/254807/179551982-b8168ccc-e19b-4df7-a588-4489fa093a25.png)
-This should give you an edit window that lets you set the **Host** to `fifeutilgpvm02.fnal.gov`
-and add / change setup items, which are all on one continuous line of shell script.  To whatever you had you should
+This should give you an edit window that lets you 
+
+* set the **Name** to something useful (like the original with _lite on the end).
+* set the **Host** to `fifeutilgpvm02.fnal.gov`
+
+and add / change **Setup** items, which are all on one continuous line of shell script.  To whatever you had you should
 append the following items, separated by semicolons.
 
 * `unsetup -j jobsub_client` -- to use the RPM-installed jobsub_lite instead
@@ -27,4 +31,5 @@ Or for analysis campaigns:
 Note that you'll want to add `-e IFDH_TOKEN_ENABLE` and `-e IFDH_PROXY_ENABLE` to your submit arguments so that we use tokens
 for ifdh within the job as well. 
 
-IF you're testing from development POMS, you can omit the first, and last 3 items, as they should be done for you.
+Note that if you're running on the development POMS instance (fermicloud210.fnal.gov) you can omit the last three items,
+as they are already done for you.
