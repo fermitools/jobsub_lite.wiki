@@ -17,6 +17,7 @@ append the following items, separated by semicolons.
 * `unsetup -j jobsub_client` -- to use the RPM-installed jobsub_lite instead
 * `export IFDH_TOKEN_ENABLE=1` -- to enable ifdh using tokens
 * `export IFDH_PROXY_ENABLE=0` -- to disable ifdh using proxies
+* `export JOBSUB_CLIENT_DIR=/opt/jobsub_lite/bin`-- let poms_jobsub_wrapper find jobsub_submit until we get a new version.
 * `setup -j ifdhc v2_6_6, -j ifdhc_config v2_6_6` -- version where tokens work (mostly)
 * `export JOBSUB_CLIENT_DIR=/opt/jobsub_lite/bin` -- for poms_jobsub_wrapper to run the right jobsub_submit...
 * `export BEARER_TOKEN_FILE=/tmp/token$$`  --to make a fresh token for the submit
@@ -30,11 +31,9 @@ Or for analysis campaigns:
 
 * `htgettoken --nokerberos --nooidc -r production -i %(experiment)s --vaulttokeninfile=$UPLOADS/bt_%(experiment)s_Analysis_%(experimenter)s -a fermicloud543.fnal.gov`
 
-X
+
 Note that if you're running on the development POMS instance (fermicloud210.fnal.gov) you can omit the last three items,
 as they are already done for you.
-
-setup -j ifdhc v2_6_6, -j ifdhc_config v2_6_6; unset X509_USER_PROXY; export IFDH_CP_MAXRETRIES=2; export JOBSUB_CLIENT_DIR=/opt/jobsub_lite/bin
 
 Also note that analysis users will need to upload a vault token, using the latest poms_client upload file script:
 `./upload_file --vaulttoken`  
