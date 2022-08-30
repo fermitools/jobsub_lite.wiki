@@ -11,8 +11,8 @@ Initially the wrapper sets
 
 * umask to 0022
 * clears environment variables that sites set that they shouldn't
-* * CPATH
-* * LIBRARY_PATH
+  * CPATH
+  * LIBRARY_PATH
 * Sets BEARER_TOKEN_FILE to the token file condor pushes
 * makes a .empty_file file.
 * sets temp dir related variables: JSB_TMP,_CONDOR_SCRATCH_DIR,TEMP,TMPDIR based on initial _CONDOR_SCRATCH_DIR
