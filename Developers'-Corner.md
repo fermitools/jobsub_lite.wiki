@@ -1,2 +1,41 @@
 This page will contain extra notes for contributors to this repository.
 
+## Development workflow
+
+Coming soon
+
+## Building a new jobsub_lite release (RPM and git tag - beta/pre-1.0 versions)
+
+1. Ensure that you have the latest master branch 
+Assuming that the git remote here (https://github.com/marcmengel/jobsub_lite) is called "upstream" in a developer's copy of the repository:
+```
+git fetch upstream
+git checkout master
+git merge --ff-only upstream/master
+```
+
+If the `git merge` fails, that means that the `master` branch on a developer's local machine and the `upstream/master` branch have diverged.  The developer must either delete their local `master` branch and recreate it from `upstream/master`, or do these operations on a branch that's not `master`.
+
+2. Run unit tests
+3. Change version in jobsub_lite/spec/jobsub_lite.spec
+4. Build the RPM.  Note: @shreyb has a script to do this, but it is not ready for the repository yet.  He will clean it up and add it.  For now, the steps are generally:
+```
+cd ..
+cp jobsub_lite jobsub_lite-<version> # Make copy of repo to tar it up for safety
+tar -cvf <version>.tar.gz jobsub_lite-<version>
+cp <version>.tar.gz ~/rpmbuild/SOURCES
+cp jobsub_lite/spec/jobsub_lite.spec ~/rpmbuild/SPECS/
+cd ~/rpmbuild/SPECS/
+rpmbuild -ba jobsub_lite.spec
+```
+5.  Commit the change and tag the release
+```
+cd jobsub_lite
+git add jobsub_lite.spec
+git commit
+git push upstream master    # direct push to upstream, since we're changing the version number and nothing else.  Only maintainers of upstream can do this step
+git tag <version>
+git push upstream <TAG>  # direct push to upstream.  Again, only maintainers can do this
+```
+
+Note:  These steps will change slightly when we move to production.  The tagging will probably happen on github using the releases feature.
