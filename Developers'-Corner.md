@@ -15,8 +15,15 @@ git merge --ff-only upstream/master
 
 If the `git merge` fails, that means that the `master` branch on a developer's local machine and the `upstream/master` branch have diverged.  The developer must either delete their local `master` branch and recreate it from `upstream/master`, or do these operations on a branch that's not `master`.
 
+Make sure, as well, that you have the proper config submodule.  Run 
+```
+git submodule update
+```
+
+If you have the correct permissions for the jobsub_lite_config repo and `ssh-agent` running on your dev machine, it should checkout the proper commit of the submodule.
+
 2. Run unit tests
-3. Change version in jobsub_lite/spec/jobsub_lite.spec
+3. Change version in jobsub_lite/config/spec/jobsub_lite.spec
 4. Build the RPM.  Note: @shreyb has a script to do this, but it is not ready for the repository yet.  He will clean it up and add it.  For now, the steps are generally:
 ```
 cd ..
@@ -28,9 +35,20 @@ cd ~/rpmbuild/SPECS/
 rpmbuild -ba jobsub_lite.spec
 ```
 5.  Commit the change and tag the release
+
+a.  First, the config submodule:
+```
+cd jobsub_lite/config
+git add jobsub_lite.spec
+git commit
+git push origin main  # Assumes that no changes have been made to the git remote configuration locally
+```
+
+b.  Next, the main repository:
 ```
 cd jobsub_lite
-git add jobsub_lite.spec
+git submodule update 
+git add config
 git commit
 git push upstream master    # direct push to upstream, since we're changing the version number and nothing else.  Only maintainers of upstream can do this step
 git tag <version>
