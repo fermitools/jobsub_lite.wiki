@@ -32,9 +32,6 @@ Or for analysis campaigns:
 * `htgettoken --nokerberos --nooidc -r production -i %(experiment)s --vaulttokeninfile=$UPLOADS/bt_%(experiment)s_Analysis_%(experimenter)s -a fermicloud543.fnal.gov`
 
 
-Note that if you're running on the development POMS instance (fermicloud210.fnal.gov) you can omit the last three items,
-as they are already done for you.
-
 Also note that analysis users will need to upload a vault token, using the latest poms_client upload file script:
 `./upload_file --vaulttoken`  
 which you can download here: https://cdcvs.fnal.gov/redmine/projects/prod_mgmt_db/repository/revisions/develop/raw/poms_client/bin/upload_file
