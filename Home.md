@@ -5,7 +5,7 @@ jobsub_lite is a wrapper for Condor job submission, intended to be backwards com
 
 ## User Documentation
 
-There is public-facing documentatino being provided in the  [Jobsub Lite](https://fifewiki.fnal.gov/wiki/Jobsub_Lite) page of the [Fife Wiki](https://fifewiki.fnal.gov/wiki)
+There is public-facing documentation being provided in the  [Jobsub Lite](https://fifewiki.fnal.gov/wiki/Jobsub_Lite) page of the [Fife Wiki](https://fifewiki.fnal.gov/wiki)
 
 ## Commands
 
