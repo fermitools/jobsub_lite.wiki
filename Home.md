@@ -249,9 +249,41 @@ jobsub_lite is a wrapper for Condor job submission, intended to be backwards com
 	-verbose		 Show progress and machine names in results
 ```
 
-## jobsub_transfer_data
+## jobsub_fetchlog
 
-   jobsub_transfer_data cluster@schedd
+Gets the logfiles, etc. from a job submission, either as a gzipped tarfile, or copied to a specified destination directory.
+
+```
+usage: jobsub_fetchlog [-h] [-G GROUP] [--role ROLE] [--subgroup SUBGROUP]
+                       [--verbose] [-J JOBID] [--destdir DESTDIR]
+                       [--archive-format ARCHIVE_FORMAT]
+                       [job_id]
+
+positional arguments:
+  job_id                job/submission ID
+
+optional arguments:
+  -h, --help            show this help message and exit
+  -J JOBID, --jobid JOBID
+                        job/submission ID
+  --destdir DESTDIR, --dest-dir DESTDIR, --unzipdir DESTDIR
+                        Directory to automatically unarchive logs into
+  --archive-format ARCHIVE_FORMAT
+                        format for downloaded archive: "tar" (default,
+                        compressed with gzip) or "zip"
+
+general arguments:
+  -G GROUP, --group GROUP
+                        Group/Experiment/Subgroup for priorities and
+                        accounting
+  --role ROLE           VOMS Role for priorities and accounting
+  --subgroup SUBGROUP   Subgroup for priorities and accounting. See
+                        https://cdcvs.fnal.gov/redmine/projects/jobsub/wiki/
+                        Jobsub_submit#Groups-Subgroups-Quotas-Priorities for
+                        more documentation on using --subgroup to set job
+                        quotas and priorities
+  --verbose             dump internal state of program (useful for debugging)
+```
 
 ## jobsub_hold
 
