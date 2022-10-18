@@ -3,6 +3,10 @@
 
 jobsub_lite is a wrapper for Condor job submission, intended to be backwards compatible with the actively used options of the past Fermilab jobsub tools, while being smaller and easier to maintain, and handling new requirements (i.e SciTokens authentication, etc.)
 
+## User Documentation
+
+There is public-facing documentatino being provided in the  [Jobsub Lite](https://fifewiki.fnal.gov/wiki/Jobsub_Lite) page of the [Fife Wiki](https://fifewiki.fnal.gov/wiki)
+
 ## Commands
 
 ### jobsub_submit
