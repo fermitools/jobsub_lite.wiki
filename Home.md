@@ -6,6 +6,10 @@ jobsub_lite is a wrapper for Condor job submission, intended to be backwards com
 ## Commands
 
 ### jobsub_submit
+
+Submits a new job or group of jobs into the batch system, where they will run and let you collect the output later,
+with condor_transfer_data or jobsub_fetchlog.
+
 ```
    usage: jobsub_submit [-h] [-c APPEND_CONDOR_REQUIREMENTS]
                      [--blacklist BLACKLIST] [-r R] [-i I] [-t T]
