@@ -182,6 +182,8 @@ with condor_transfer_data or jobsub_fetchlog.
 
 ### jobsub_q
 
+Shows the queue of jobs you (or others) have submitted, and their status etc. 
+
 ```
  jobsub_q  [general-opts] [output-opts] [analyze-opts]
     [general-opts] are 
@@ -291,16 +293,228 @@ general arguments:
 
 ## jobsub_hold
 
-    jobsub_hold cluster.proc@schedd
+Flag  job as "held", preventing it from running until released with jobsub_release, or deleted.
+```
+usage: jobsub_hold [-h] [-G GROUP] [--role ROLE] [--subgroup SUBGROUP]
+                   [--verbose] [-J JOBID] [-name NAME]
+                   [--jobsub_server JOBSUB_SERVER]
+                   [job_id]
+
+positional arguments:
+  job_id                job/submission ID
+
+optional arguments:
+  -h, --help            show this help message and exit
+  -J JOBID, --jobid JOBID
+                        job/submission ID
+  -name NAME            Set schedd name
+  --jobsub_server JOBSUB_SERVER
+                        backwards compatability; ignored
+
+general arguments:
+  -G GROUP, --group GROUP
+                        Group/Experiment/Subgroup for priorities and
+                        accounting
+  --role ROLE           VOMS Role for priorities and accounting
+  --subgroup SUBGROUP   Subgroup for priorities and accounting. See
+                        https://cdcvs.fnal.gov/redmine/projects/jobsub/wiki/
+                        Jobsub_submit#Groups-Subgroups-Quotas-Priorities for
+                        more documentation on using --subgroup to set job
+                        quotas and priorities
+  --verbose             dump internal state of program (useful for debugging)
+
+also condor_hold arguments: [options] [constraints]
+(with single '-' or double '--' dashes)
+ where [options] is zero or more of:
+  -help               Display this message and exit
+  -version            Display version information and exit
+  -long               Display full result classad
+  -totals             Display success/failure totals
+  -name schedd_name   Connect to the given schedd
+  -pool hostname      Use the given central manager to find daemons
+  -addr <ip:port>     Connect directly to the given "sinful string"
+  -reason reason      Use the given HoldReason
+  -subcode number     Set HoldReasonSubCode
+ and where [constraints] is one of:
+  cluster.proc        Hold the given job
+  cluster             Hold the given cluster of jobs
+  user                Hold all jobs owned by user
+  -constraint expr    Hold all jobs matching the boolean expression
+  -all                Hold all jobs (cannot be used with other constraints)
+```
 
 ## jobsub_release
 
-    jobsub_release cluster.proc@schedd
+Releases jobs held by jobsub_hold, or by condor daemnons or admins.
 
+```
+usage: jobsub_release [-h] [-G GROUP] [--role ROLE] [--subgroup SUBGROUP]
+                      [--verbose] [-J JOBID] [-name NAME]
+                      [--jobsub_server JOBSUB_SERVER]
+                      [job_id]
+
+positional arguments:
+  job_id                job/submission ID
+
+optional arguments:
+  -h, --help            show this help message and exit
+  -J JOBID, --jobid JOBID
+                        job/submission ID
+  -name NAME            Set schedd name
+  --jobsub_server JOBSUB_SERVER
+                        backwards compatability; ignored
+
+general arguments:
+  -G GROUP, --group GROUP
+                        Group/Experiment/Subgroup for priorities and
+                        accounting
+  --role ROLE           VOMS Role for priorities and accounting
+  --subgroup SUBGROUP   Subgroup for priorities and accounting. See
+                        https://cdcvs.fnal.gov/redmine/projects/jobsub/wiki/
+                        Jobsub_submit#Groups-Subgroups-Quotas-Priorities for
+                        more documentation on using --subgroup to set job
+                        quotas and priorities
+  --verbose             dump internal state of program (useful for debugging)
+
+also condor_release arguments: [options] [constraints]
+(with single '-' or double '--' dashes)
+ where [options] is zero or more of:
+  -help               Display this message and exit
+  -version            Display version information and exit
+  -long               Display full result classad
+  -totals             Display success/failure totals
+  -name schedd_name   Connect to the given schedd
+  -pool hostname      Use the given central manager to find daemons
+  -addr <ip:port>     Connect directly to the given "sinful string"
+  -reason reason      Use the given ReleaseReason
+ and where [constraints] is one of:
+  cluster.proc        Release the given job
+  cluster             Release the given cluster of jobs
+  user                Release all jobs owned by user
+  -constraint expr    Release all jobs matching the boolean expression
+  -all                Release all jobs (cannot be used with other constraints)
+```
+  
 ## jobsub_rm
 
-    jobsub_rm cluster.proc@schedd
+Remove a job from the batch queues.   This kills the job if it is running.
+```
+usage: jobsub_rm [-h] [-G GROUP] [--role ROLE] [--subgroup SUBGROUP]
+                 [--verbose] [-J JOBID] [-name NAME]
+                 [--jobsub_server JOBSUB_SERVER]
+                 [job_id]
+
+positional arguments:
+  job_id                job/submission ID
+
+optional arguments:
+  -h, --help            show this help message and exit
+  -J JOBID, --jobid JOBID
+                        job/submission ID
+  -name NAME            Set schedd name
+  --jobsub_server JOBSUB_SERVER
+                        backwards compatability; ignored
+
+general arguments:
+  -G GROUP, --group GROUP
+                        Group/Experiment/Subgroup for priorities and
+                        accounting
+  --role ROLE           VOMS Role for priorities and accounting
+  --subgroup SUBGROUP   Subgroup for priorities and accounting. See
+                        https://cdcvs.fnal.gov/redmine/projects/jobsub/wiki/
+                        Jobsub_submit#Groups-Subgroups-Quotas-Priorities for
+                        more documentation on using --subgroup to set job
+                        quotas and priorities
+  --verbose             dump internal state of program (useful for debugging)
+
+also condor_rm arguments: [options] [constraints]
+(with single '-' or double '--' dashes)
+ where [options] is zero or more of:
+  -help               Display this message and exit
+  -version            Display version information and exit
+  -long               Display full result classad
+  -totals             Display success/failure totals
+  -name schedd_name   Connect to the given schedd
+  -pool hostname      Use the given central manager to find daemons
+  -addr <ip:port>     Connect directly to the given "sinful string"
+  -reason reason      Use the given RemoveReason
+  -forcex             Force the immediate local removal of jobs in the X state
+                      (only affects jobs already being removed)
+ and where [constraints] is one of:
+  cluster.proc        Remove the given job
+  cluster             Remove the given cluster of jobs
+  user                Remove all jobs owned by user
+  -constraint expr    Remove all jobs matching the boolean expression
+  -all                Remove all jobs (cannot be used with other constraints)
+```
 
 ## jobsub_wait
 
     jobsub_wait cluster.proc@schedd
+
+'''
+usage: jobsub_wait [-h] [-G GROUP] [--role ROLE] [--subgroup SUBGROUP]
+                   [--verbose] [-J JOBID] [-name NAME]
+                   [--jobsub_server JOBSUB_SERVER]
+                   [job_id]
+
+positional arguments:
+  job_id                job/submission ID
+
+optional arguments:
+  -h, --help            show this help message and exit
+  -J JOBID, --jobid JOBID
+                        job/submission ID
+  -name NAME            Set schedd name
+  --jobsub_server JOBSUB_SERVER
+                        backwards compatability; ignored
+
+general arguments:
+  -G GROUP, --group GROUP
+                        Group/Experiment/Subgroup for priorities and
+                        accounting
+  --role ROLE           VOMS Role for priorities and accounting
+  --subgroup SUBGROUP   Subgroup for priorities and accounting. See
+                        https://cdcvs.fnal.gov/redmine/projects/jobsub/wiki/
+                        Jobsub_submit#Groups-Subgroups-Quotas-Priorities for
+                        more documentation on using --subgroup to set job
+                        quotas and priorities
+  --verbose             dump internal state of program (useful for debugging)
+
+(with single '-' or double '--' dashes)
+Use: /usr/bin/condor_wait [options] <log-file> [job-number]
+Where options are:
+    -help             Display options
+    -version          Display Condor version
+    -debug            Show extra debugging info
+    -status           Show job start and terminate info
+    -echo[:<fmt>]     Echo log events relevant to [job-number]
+       optional <fmt> is one or more log format options:
+         ISO_DATE     date in Year-Month-Day form
+         UTC          echo time as UTC time
+         XML          echo in XML log format
+         JSON         echo in JSON log format
+    -num <number>     Wait for this many jobs to end
+                       (default is all jobs)
+    -wait <seconds>   Wait no more than this time
+                       (default is unlimited)
+    -allevents        Continue on even if all jobs have ended.
+                      use with -echo to transcribe the whole log
+                      cannot be used with -num
+
+This command watches a log file, and indicates when
+a specific job (or all jobs mentioned in the log)
+have completed or aborted. It returns success if
+all such jobs have completed or aborted, and returns
+failure otherwise. 
+
+Examples:
+    /usr/bin/condor_wait logfile
+    /usr/bin/condor_wait logfile 35
+    /usr/bin/condor_wait logfile 1406.35
+    /usr/bin/condor_wait -wait 60 logfile 13.25.3
+    /usr/bin/condor_wait -num 2 logfile
+
+Transcribe an entire log to UTC timestamps:
+    /usr/bin/condor_wait -all -echo:UTC logfile
+'''
