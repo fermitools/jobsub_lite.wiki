@@ -452,7 +452,7 @@ also condor_rm arguments: [options] [constraints]
 
     jobsub_wait cluster.proc@schedd
 
-'''
+```
 usage: jobsub_wait [-h] [-G GROUP] [--role ROLE] [--subgroup SUBGROUP]
                    [--verbose] [-J JOBID] [-name NAME]
                    [--jobsub_server JOBSUB_SERVER]
@@ -517,4 +517,4 @@ Examples:
 
 Transcribe an entire log to UTC timestamps:
     /usr/bin/condor_wait -all -echo:UTC logfile
-'''
+```
