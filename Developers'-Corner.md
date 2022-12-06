@@ -48,7 +48,6 @@ git push origin main  # Assumes that no changes have been made to the git remote
 b.  Next, the main repository:
 ```
 cd jobsub_lite
-git submodule update 
 git add config
 git commit
 git push upstream master    # direct push to upstream, since we're changing the version number and nothing else.  Only maintainers of upstream can do this step
