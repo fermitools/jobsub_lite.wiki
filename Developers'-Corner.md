@@ -6,7 +6,7 @@ Coming soon
 
 ## Building a new jobsub_lite release (RPM and git tag - beta/pre-1.0 versions)
 
-0. Update the release notes (https://fifewiki.fnal.gov/wiki/Release_notes)
+0. Update the release notes (https://fifewiki.fnal.gov/wiki/Jobsub_lite_Release_notes)
 1. Ensure that you have the latest master branch. Assuming that the git remote here (https://github.com/marcmengel/jobsub_lite) is called "upstream" in a developer's copy of the repository:
 ```
 git fetch upstream
