@@ -40,7 +40,7 @@ rpmbuild -ba jobsub_lite.spec
 a.  First, the config submodule:
 ```
 cd jobsub_lite/config
-git add jobsub_lite.spec
+git add spec/jobsub_lite.spec
 git commit
 git push origin main  # Assumes that no changes have been made to the git remote configuration locally
 ```
