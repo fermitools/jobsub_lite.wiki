@@ -225,74 +225,130 @@ general arguments:
 Shows the queue of jobs you (or others) have submitted, and their status etc. 
 
 ```
- jobsub_q  [general-opts] [output-opts] [analyze-opts]
-    [general-opts] are 
-         -submitter owner
-         -name schedd
-          @schedd
-          cluster.proc@schedd
-          owner@schedd
+usage: jobsub_q [-h] [-G GROUP] [--role ROLE] [--subgroup SUBGROUP]
+                [--verbose VERBOSE] [--debug] [--version] [--support-email]
+                [-J JOBID] [-name NAME] [--jobsub_server JOBSUB_SERVER]
+                [--user USER]
+
+optional arguments:
+  -h, --help            show this help message and exit
+  -J JOBID, --jobid JOBID
+                        job/submission ID
+  -name NAME            Set schedd name
+  --jobsub_server JOBSUB_SERVER
+                        backwards compatability; ignored
+  --user USER           username to query
+
+general arguments:
+  -G GROUP, --group GROUP
+                        Group/Experiment/Subgroup for priorities and
+                        accounting
+  --role ROLE           VOMS Role for priorities and accounting
+  --subgroup SUBGROUP   Subgroup for priorities and accounting. See
+                        https://cdcvs.fnal.gov/redmine/projects/jobsub/wiki/
+                        Jobsub_submit#Groups-Subgroups-Quotas-Priorities for
+                        more documentation on using --subgroup to set job
+                        quotas and priorities
+  --verbose VERBOSE     Turn on more information on internal state of program.
+                        --verbose 1 is the same as --debug
+  --debug               dump internal state of program (useful for debugging)
+  --version             version of jobsub_lite being used
+  --support-email       jobsub_lite support email
+
+also condor_q arguments: [general-opts] [restriction-list] [output-opts | analyze-opts]
+(with single '-' or double '--' dashes)
+
+    [general-opts] are
+        -global                  Query all Schedulers in this pool
+        -schedd-constraint       Query all Schedulers matching this constraint
+        -submitter <submitter>   Get queue of specific submitter
+        -name <name>             Name of Scheduler
+        -pool <host>             Use host as the central manager to query
+        -jobads[:<form>] <file>  Read queue from a file of job ClassAds
+                   where <form> is one of:
+               auto    default, guess the format from reading the input stream
+               long    The traditional -long form
+               xml     XML form, the same as -xml
+               json    JSON classad form, the same as -json
+               new     'new' classad form without newlines
+        -userlog <file>          Read queue from a user log file
+
+    [restriction-list] each restriction may be one of
+        <cluster>                Get information about specific cluster
+        <cluster>.<proc>         Get information about specific job
+        <owner>                  Information about jobs owned by <owner>
+        -factory                 Get information about late materialization job factories
+        -autocluster             Get information about the SCHEDD's autoclusters
+        -constraint <expr>       Get information about jobs that match <expr>
+        -unmatchable             Get information about jobs that do not match any machines
+        -allusers                Consider jobs from all users
+
     [output-opts] are
-	-limit <num>		 Limit the number of results to <num>
-	-cputime		 Display CPU_TIME instead of RUN_TIME
-	-currentrun		 Display times only for current run
-	-debug			 Display debugging info to console
-	-dag			 Sort DAG jobs under their DAGMan
-	-expert			 Display shorter error messages
-	-grid			 Get information about grid jobs (includes globus)
-	-goodput		 Display job goodput statistics
-	-help [Universe|State]	 Display this screen, JobUniverses, JobStates
-	-hold			 Get information about jobs on hold
-	-io			 Display information regarding I/O
-	-batch			 Display DAGs or batches of similar jobs as a single line
-	-nobatch		 Display one line per job, rather than one line per batch
-	-idle			 Get information about idle jobs
-	-run			 Get information about running jobs
-	-totals			 Display only job totals
-	-stream-results 	 Produce output as jobs are fetched
-	-version		 Print the HTCondor version and exit
-	-wide[:<width>]		 Don't truncate data to fit in 80 columns.
-				 Truncates to console width or <width> argument.
-	-autoformat[:jlhVr,tng] <attr> [<attr2> [...]]
-	-af[:jlhVr,tng] <attr> [attr2 [...]]
-	    Print attr(s) with automatic formatting
-	    the [jlhVr,tng] options modify the formatting
-	        j   Display Job id
-	        l   attribute labels
-	        h   attribute column headings
-	        V   %V formatting (string values are quoted)
-	        r   %r formatting (raw/unparsed values)
-	        ,   comma after each value
-	        t   tab before each value (default is space)
-	        n   newline after each value
-	        g   newline between ClassAds, no space before values
-	    use -af:h to get tabular values with headings
-	    use -af:lrng to get -long equivalent format
-	-format <fmt> <attr>	 Print attribute attr using format fmt
-	-print-format <file>	 Use <file> to set display attributes and formatting
-				 (experimental, see htcondor-wiki for more information)
-	-long[:<form>]		 Display entire ClassAds in <form> format
-				 See -jobads for <form> choices
-	-xml			 Display entire ClassAds in XML form
-	-json			 Display entire ClassAds in JSON form
-	-attributes X,Y,...	 Attributes to show in -xml, -json, and -long
+        -limit <num>             Limit the number of results to <num>
+        -cputime                 Display CPU_TIME instead of RUN_TIME
+        -currentrun              Display times only for current run
+        -debug                   Display debugging info to console
+        -dag                     Sort DAG jobs under their DAGMan
+        -expert                  Display shorter error messages
+        -grid                    Get information about grid jobs (includes globus)
+        -goodput                 Display job goodput statistics
+        -help [Universe|State]   Display this screen, JobUniverses, JobStates
+        -hold                    Get information about jobs on hold
+        -io                      Display information regarding I/O
+        -batch                   Display DAGs or batches of similar jobs as a single line
+        -nobatch                 Display one line per job, rather than one line per batch
+        -idle                    Get information about idle jobs
+        -run                     Get information about running jobs
+        -totals                  Display only job totals
+        -stream-results          Produce output as jobs are fetched
+        -version                 Print the HTCondor version and exit
+        -wide[:<width>]          Don't truncate data to fit in 80 columns.
+                                 Truncates to console width or <width> argument.
+        -autoformat[:jlhVr,tng] <attr> [<attr2> [...]]
+        -af[:jlhVr,tng] <attr> [attr2 [...]]
+            Print attr(s) with automatic formatting
+            the [jlhVr,tng] options modify the formatting
+                j   Display Job id
+                l   attribute labels
+                h   attribute column headings
+                V   %V formatting (string values are quoted)
+                r   %r formatting (raw/unparsed values)
+                ,   comma after each value
+                t   tab before each value (default is space)
+                n   newline after each value
+                g   newline between ClassAds, no space before values
+            use -af:h to get tabular values with headings
+            use -af:lrng to get -long equivalent format
+        -format <fmt> <attr>     Print attribute attr using format fmt
+        -print-format <file>     Use <file> to set display attributes and formatting
+                                 (experimental, see htcondor-wiki for more information)
+        -long[:<form>]           Display entire ClassAds in <form> format
+                                 See -jobads for <form> choices
+        -xml                     Display entire ClassAds in XML form
+        -json                    Display entire ClassAds in JSON form
+        -attributes X,Y,...      Attributes to show in -xml, -json, and -long
 
     [analyze-opts] are
-	-analyze[:<qual>]	 Perform matchmaking analysis on jobs
-	-better-analyze[:<qual>] Perform more detailed match analysis
-	    <qual> is a comma separated list of one or more of
-	    priority	Consider user priority during analysis
-	    summary	Show a one-line summary for each job or machine
-	    reverse	Analyze machines rather than jobs
-	-machine <name>		 Machine name or slot name for analysis
-	-mconstraint <expr>	 Machine constraint for analysis
-	-slotads[:<form>] <file> Read Machine ClassAds for analysis from <file>
-				 <file> can be the output of condor_status -long
-	-userprios <file>	 Read user priorities for analysis from <file>
-				 <file> can be the output of condor_userprio -l
-	-nouserprios		 Don't consider user priority during analysis (default)
-	-reverse-analyze	 Analyze Machine requirements against jobs
-	-verbose		 Show progress and machine names in results
+        -analyze[:<qual>]        Perform matchmaking analysis on jobs
+        -better-analyze[:<qual>] Perform more detailed match analysis
+            <qual> is a comma separated list of one or more of
+            priority    Consider user priority during analysis
+            summary     Show a one-line summary for each job or machine
+            reverse     Analyze machines rather than jobs
+        -machine <name>          Machine name or slot name for analysis
+        -mconstraint <expr>      Machine constraint for analysis
+        -slotads[:<form>] <file> Read Machine ClassAds for analysis from <file>
+                                 <file> can be the output of condor_status -long
+        -userprios <file>        Read user priorities for analysis from <file>
+                                 <file> can be the output of condor_userprio -l
+        -nouserprios             Don't consider user priority during analysis (default)
+        -reverse-analyze         Analyze Machine requirements against jobs
+        -verbose                 Show progress and machine names in results
+
+    Only information about jobs owned by the current jobsub group will be returned.
+This default is overridden when the restriction list has usernames and/or
+job ids, when the -submitter or -allusers arguments are specified, or
+when the current user is a queue superuser
 ```
 
 ## jobsub_fetchlog
