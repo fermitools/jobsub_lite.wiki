@@ -357,7 +357,8 @@ Gets the logfiles, etc. from a job submission, either as a gzipped tarfile, or c
 
 ```
 usage: jobsub_fetchlog [-h] [-G GROUP] [--role ROLE] [--subgroup SUBGROUP]
-                       [--verbose] [-J JOBID] [--destdir DESTDIR]
+                       [--verbose VERBOSE] [--debug] [--version]
+                       [--support-email] [-J JOBID] [--destdir DESTDIR]
                        [--archive-format ARCHIVE_FORMAT]
                        [job_id]
 
@@ -384,7 +385,11 @@ general arguments:
                         Jobsub_submit#Groups-Subgroups-Quotas-Priorities for
                         more documentation on using --subgroup to set job
                         quotas and priorities
-  --verbose             dump internal state of program (useful for debugging)
+  --verbose VERBOSE     Turn on more information on internal state of program.
+                        --verbose 1 is the same as --debug
+  --debug               dump internal state of program (useful for debugging)
+  --version             version of jobsub_lite being used
+  --support-email       jobsub_lite support email
 ```
 
 ## jobsub_hold
@@ -392,12 +397,8 @@ general arguments:
 Flag  job as "held", preventing it from running until released with jobsub_release, or deleted.
 ```
 usage: jobsub_hold [-h] [-G GROUP] [--role ROLE] [--subgroup SUBGROUP]
-                   [--verbose] [-J JOBID] [-name NAME]
-                   [--jobsub_server JOBSUB_SERVER]
-                   [job_id]
-
-positional arguments:
-  job_id                job/submission ID
+                   [--verbose VERBOSE] [--debug] [--version] [--support-email]
+                   [-J JOBID] [-name NAME] [--jobsub_server JOBSUB_SERVER]
 
 optional arguments:
   -h, --help            show this help message and exit
@@ -417,7 +418,11 @@ general arguments:
                         Jobsub_submit#Groups-Subgroups-Quotas-Priorities for
                         more documentation on using --subgroup to set job
                         quotas and priorities
-  --verbose             dump internal state of program (useful for debugging)
+  --verbose VERBOSE     Turn on more information on internal state of program.
+                        --verbose 1 is the same as --debug
+  --debug               dump internal state of program (useful for debugging)
+  --version             version of jobsub_lite being used
+  --support-email       jobsub_lite support email
 
 also condor_hold arguments: [options] [constraints]
 (with single '-' or double '--' dashes)
@@ -445,12 +450,9 @@ Releases jobs held by jobsub_hold, or by condor daemnons or admins.
 
 ```
 usage: jobsub_release [-h] [-G GROUP] [--role ROLE] [--subgroup SUBGROUP]
-                      [--verbose] [-J JOBID] [-name NAME]
+                      [--verbose VERBOSE] [--debug] [--version]
+                      [--support-email] [-J JOBID] [-name NAME]
                       [--jobsub_server JOBSUB_SERVER]
-                      [job_id]
-
-positional arguments:
-  job_id                job/submission ID
 
 optional arguments:
   -h, --help            show this help message and exit
@@ -470,7 +472,11 @@ general arguments:
                         Jobsub_submit#Groups-Subgroups-Quotas-Priorities for
                         more documentation on using --subgroup to set job
                         quotas and priorities
-  --verbose             dump internal state of program (useful for debugging)
+  --verbose VERBOSE     Turn on more information on internal state of program.
+                        --verbose 1 is the same as --debug
+  --debug               dump internal state of program (useful for debugging)
+  --version             version of jobsub_lite being used
+  --support-email       jobsub_lite support email
 
 also condor_release arguments: [options] [constraints]
 (with single '-' or double '--' dashes)
@@ -496,12 +502,8 @@ also condor_release arguments: [options] [constraints]
 Remove a job from the batch queues.   This kills the job if it is running.
 ```
 usage: jobsub_rm [-h] [-G GROUP] [--role ROLE] [--subgroup SUBGROUP]
-                 [--verbose] [-J JOBID] [-name NAME]
-                 [--jobsub_server JOBSUB_SERVER]
-                 [job_id]
-
-positional arguments:
-  job_id                job/submission ID
+                 [--verbose VERBOSE] [--debug] [--version] [--support-email]
+                 [-J JOBID] [-name NAME] [--jobsub_server JOBSUB_SERVER]
 
 optional arguments:
   -h, --help            show this help message and exit
@@ -521,7 +523,11 @@ general arguments:
                         Jobsub_submit#Groups-Subgroups-Quotas-Priorities for
                         more documentation on using --subgroup to set job
                         quotas and priorities
-  --verbose             dump internal state of program (useful for debugging)
+  --verbose VERBOSE     Turn on more information on internal state of program.
+                        --verbose 1 is the same as --debug
+  --debug               dump internal state of program (useful for debugging)
+  --version             version of jobsub_lite being used
+  --support-email       jobsub_lite support email
 
 also condor_rm arguments: [options] [constraints]
 (with single '-' or double '--' dashes)
@@ -550,12 +556,8 @@ also condor_rm arguments: [options] [constraints]
 
 ```
 usage: jobsub_wait [-h] [-G GROUP] [--role ROLE] [--subgroup SUBGROUP]
-                   [--verbose] [-J JOBID] [-name NAME]
-                   [--jobsub_server JOBSUB_SERVER]
-                   [job_id]
-
-positional arguments:
-  job_id                job/submission ID
+                   [--verbose VERBOSE] [--debug] [--version] [--support-email]
+                   [-J JOBID] [-name NAME] [--jobsub_server JOBSUB_SERVER]
 
 optional arguments:
   -h, --help            show this help message and exit
@@ -575,7 +577,11 @@ general arguments:
                         Jobsub_submit#Groups-Subgroups-Quotas-Priorities for
                         more documentation on using --subgroup to set job
                         quotas and priorities
-  --verbose             dump internal state of program (useful for debugging)
+  --verbose VERBOSE     Turn on more information on internal state of program.
+                        --verbose 1 is the same as --debug
+  --debug               dump internal state of program (useful for debugging)
+  --version             version of jobsub_lite being used
+  --support-email       jobsub_lite support email
 
 (with single '-' or double '--' dashes)
 Use: /usr/bin/condor_wait [options] <log-file> [job-number]
@@ -602,7 +608,7 @@ This command watches a log file, and indicates when
 a specific job (or all jobs mentioned in the log)
 have completed or aborted. It returns success if
 all such jobs have completed or aborted, and returns
-failure otherwise. 
+failure otherwise.
 
 Examples:
     /usr/bin/condor_wait logfile
