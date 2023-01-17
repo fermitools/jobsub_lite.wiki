@@ -29,7 +29,7 @@ If you have the correct permissions for the jobsub_lite_config repo and `ssh-age
 ```
 cd ..
 cp -r jobsub_lite jobsub_lite-<version> # Make copy of repo to tar it up for safety
-tar -cvf <version>.tar.gz jobsub_lite-<version>
+tar -czvf <version>.tar.gz jobsub_lite-<version>
 cp <version>.tar.gz ~/rpmbuild/SOURCES
 cp jobsub_lite/spec/jobsub_lite.spec ~/rpmbuild/SPECS/
 cd ~/rpmbuild/SPECS/
