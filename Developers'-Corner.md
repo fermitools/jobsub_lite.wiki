@@ -25,16 +25,8 @@ If you have the correct permissions for the jobsub_lite_config repo and `ssh-age
 
 2. Run unit tests
 3. Change version in jobsub_lite/config/spec/jobsub_lite.spec and lib/version.py, if it has not already been done.  If you have to change the version, make sure in step (5) to commit the change in the config repo, push it to the upstream repository, and run a `git add` and `git commit` in the jobsub_lite repository to lock in the new config.
-4. Build the RPM.  Note: @shreyb has a script to do this, but it is not ready for the repository yet.  He will clean it up and add it.  For now, the steps are generally:
-```
-cd ..
-cp -r jobsub_lite jobsub_lite-<version> # Make copy of repo to tar it up for safety
-tar -czvf <version>.tar.gz jobsub_lite-<version>
-cp <version>.tar.gz ~/rpmbuild/SOURCES
-cp jobsub_lite/spec/jobsub_lite.spec ~/rpmbuild/SPECS/
-cd ~/rpmbuild/SPECS/
-rpmbuild -ba jobsub_lite.spec
-```
+4. Build the RPM.  There is a [script](https://github.com/marcmengel/jobsub_lite/blob/master/libexec/build_jobsub_lite_release.sh) and accompanying [README](https://github.com/marcmengel/jobsub_lite/blob/master/libexec/build_jobsub_lite_release.README) in libexec.  Follow the instructions in the build_jobsub_lite_release.README
+
 5.  Commit the change and tag the release
 
 a.  First, the config submodule:
