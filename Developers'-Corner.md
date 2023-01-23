@@ -41,7 +41,7 @@ git push origin main  # Assumes that no changes have been made to the git remote
 b.  Next, the main repository:
 ```
 cd jobsub_lite
-git add config
+git add config lib/version.py
 git commit
 git push upstream master    # direct push to upstream, since we're changing the version number and nothing else.  Only maintainers of upstream can do this step
 git tag <version>
