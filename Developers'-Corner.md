@@ -4,7 +4,7 @@ This page will contain extra notes for contributors to this repository.
 
 Coming soon
 
-## Building a new jobsub_lite release (RPM and git tag - beta/pre-1.0 versions)
+## Building a new jobsub_lite release
 
 0. Update the release notes (https://fifewiki.fnal.gov/wiki/Jobsub_lite_Release_notes)
 1. Ensure that you have the latest master branch. Assuming that the git remote here (https://github.com/marcmengel/jobsub_lite) is called "upstream" in a developer's copy of the repository:
@@ -48,4 +48,4 @@ git tag <version>
 git push upstream <TAG>  # direct push to upstream.  Again, only maintainers can do this
 ```
 
-Note:  These steps will change slightly when we move to production.  The tagging will probably happen on github using the releases feature.
+6.  Create a release using github's Releases feature.  Make sure to include the release notes (they should be identical to the fifewiki release notes).
