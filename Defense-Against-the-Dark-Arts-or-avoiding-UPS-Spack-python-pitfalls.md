@@ -26,6 +26,16 @@ In jobsub_lite we have added the `package.find_pkg` to allow us to find non-syst
 Then each jobsub script can attach UPS or Spack dependencies at runtime if needed, and not have those dependencies
 setup in the user's environment where they might conflict with the experiment's production environment.
 
+# Except LD_LIBRARY_PATH...
+
+The only flaw in the above `python3 -I `solution is if the environment has `LD_LIBRARY_PATH` set to include libraries that affect something we're importing in python.  The case that actually came up in practice was `libuuid.so`, which if you have an old enough version in your LD_LIBRARY_PATH prevents you from doing a python `import htcondor`.  To avoid that problem, we have to clear LD_LIBRARY_PATH, which you might think is as simple as del os.environ['LD_LIBRARY_PATH'], but isn't, because the dynamic linker already read LD_LIBRARY_PATH when it started your current python executable, and doesn't re-read it.   So you have to get rid of LD_LIBRARY_PATH and re-exec python, which leads to:
+```
+if os.environ.get("LD_LIBRARY_PATH", ""):
+    del os.environ["LD_LIBRARY_PATH"]
+    os.execv(sys.argv[0], sys.argv)
+```
+or similar code, as well as the `python3 -I `workaround above.
+
 # Previous Attempts
 
 The initial code for jobsub_lite tried instead the approach of scrubbing sys.path when it first started up; However this is not sufficient for dealing with the PYTHONHOME-induced behavior, and in fact /usr/bin/python3 crashes under the setup of the most recent python packages in UPS, because it can't find its internal encodings package.
