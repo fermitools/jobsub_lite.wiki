@@ -28,7 +28,7 @@ setup in the user's environment where they might conflict with the experiment's 
 
 # Except LD_LIBRARY_PATH...
 
-The only flaw in the above `python3 -I `solution is if the environment has `LD_LIBRARY_PATH` set to include libraries that affect something we're importing in python.  The case that actually came up in practice was `libuuid.so`, which if you have an old enough version in your LD_LIBRARY_PATH prevents you from doing a python `import htcondor`.  To avoid that problem, we have to clear LD_LIBRARY_PATH, which you might think is as simple as del os.environ['LD_LIBRARY_PATH'], but isn't, because the dynamic linker already read LD_LIBRARY_PATH when it started your current python executable, and doesn't re-read it.   So you have to get rid of LD_LIBRARY_PATH and re-exec python, which leads to:
+The only flaw in the above `python3 -I `solution is if the environment has `LD_LIBRARY_PATH` set to include libraries that affect something we're importing in python.  The case that actually came up in practice was `libuuid.so`, which if you have an old enough version in your LD_LIBRARY_PATH prevents you from doing a python `import htcondor`.  To avoid that problem, we have to clear LD_LIBRARY_PATH, which you might think is as simple as `del os.environ['LD_LIBRARY_PATH']`, but isn't, because the dynamic linker already read LD_LIBRARY_PATH when it started your current python executable, and doesn't re-read it.   So you have to get rid of LD_LIBRARY_PATH and re-exec python, which leads to:
 ```
 if os.environ.get("LD_LIBRARY_PATH", ""):
     del os.environ["LD_LIBRARY_PATH"]
