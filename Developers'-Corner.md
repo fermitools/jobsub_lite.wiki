@@ -49,3 +49,5 @@ git push upstream <TAG>  # direct push to upstream.  Again, only maintainers can
 ```
 
 6.  Create a release using github's Releases feature.  Make sure to include the release notes (they should be identical to the fifewiki release notes).
+
+7.  Deploy the RPM wherever necessary (the RPM repository, test machines, etc.)
