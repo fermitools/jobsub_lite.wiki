@@ -31,7 +31,7 @@ usage: jobsub_submit [-h] [-G GROUP] [--role ROLE] [--subgroup SUBGROUP]
                      [-n] [--no-env-cleanup] [--OS OS]
                      [--overwrite-condor-requirements OVERWRITE_CONDOR_REQUIREMENTS]
                      [--resource-provides RESOURCE_PROVIDES]
-                     [--tar_file_name TAR_FILE_NAME]
+                     [--skip-check SKIP_CHECK] [--tar_file_name TAR_FILE_NAME]
                      [--tarball-exclusion-file TARBALL_EXCLUSION_FILE]
                      [--timeout TIMEOUT] [--use-cvmfs-dropbox]
                      [--use-pnfs-dropbox] [--devserver]
@@ -167,6 +167,10 @@ optional arguments:
                         file. For example: --resource-provides=CVMFS=OSG will
                         add +DESIRED_CVMFS="OSG" to the job classad attributes
                         and '&&(CVMFS=="OSG")' to the job requirements
+  --skip-check SKIP_CHECK
+                        Skip checks that jobsub_lite does by default. Add as
+                        many --skip-check flags as desired. Available checks
+                        are ['rcds'].Example: --skip-check rcds
   --tar_file_name TAR_FILE_NAME, --tar-file-name TAR_FILE_NAME
                         dropbox://PATH/TO/TAR_FILE tardir://PATH/TO/DIRECTORY
                         specify TAR_FILE or DIRECTORY to be transferred to
