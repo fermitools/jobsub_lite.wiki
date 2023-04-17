@@ -1,6 +1,9 @@
 # Overview
 There are several changes in jobsub_lite that were added to make future versions of POMS related parts simpler.
-This document will describe them.
+This document will describe them. It should be noted that the condor_vault_storer and jobsub_submit shipping with 
+jobsub_lite v1.3 has a  compatability section added which works with the current POMS behavior, so these changes 
+do not need to be made immediately. 
+
 
 # poms_jobsub_wrapper updates
 
@@ -41,3 +44,17 @@ In future (after jobsub_lite v1.3) we should change this to:
 * `export HTGETTOKENOPTS="-a htvaultprod.fnal.gov -r default -i $EXPERIMENT --credkey=$EXPERIMENTER";`
 
 which will let the soon-to-be stock condor_vault_storer work properly in the shared-account environment.
+As mentioned earlier,  the condor_vault_storer and jobsub_submit shipping with jobsub_lite v1.3 has a 
+compatability sectionadded which works with the current POMS behavior, so these changes do not need to 
+be made immediately, to wit:
+```
+# putting this here for now, but POMS should do this for us -- mengel
+if [ `id -u` = 55218 -a -n "$POMS4_SUBMISSION_ID" -a \
+     -z "$CONDOR_VAULT_STORER_ID" -a -z "$CONDOR_VAULT_STORER_USER" ]; then
+   CONDOR_VAULT_STORER_ID=`uuidgen -r`
+   CONDOR_VAULT_STORER_USER="$USER@fnal.gov"
+   vtk=`echo $HTGETTOKENOPTS | sed -e 's/.*--vaulttokeninfile=\([^ ]*\).*/\1/'`
+   cp $vtk /tmp/vt_$CONDOR_VAULT_STORER_ID-$JOBSUB_GROUP
+   chmod 400 /tmp/vt_$CONDOR_VAULT_STORER_ID-$JOBSUB_GROUP
+fi
+```
