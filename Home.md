@@ -636,3 +636,12 @@ Transcribe an entire log to UTC timestamps:
 ```
 
 ## Environment Variables Used By jobsub_lite
+
+* BEARER_TOKEN_FILE: The path to a valid bearer (access) token file for the user
+* X509_USER_PROXY:  The path to a valid VOMS-extended X509 proxy certificate for the user
+* HTGETTOKENOPTS: Options to pass to underlying token-obtaining/storing code (htgettoken)
+* GROUP/JOBSUB_GROUP:  Experiment/group used to run jobsub_lite commands.  Either this must be set or the -G must be passed for all commands
+* JOBSUB_DROPBOX_SERVER_LIST:  A space-separated list of servers hostnames for jobsub_lite to query for the RCDS dropbox API endpoints
+* JOBSUB_OUTPUT_URL:  HTTP endpoint used by jobsub_lite wrapper scripts to send job logs to at the end of a job.
+* JOBSUB_FETCHLOG_URL: HTTP endpoint used by jobsub_lite by default to fetch logs
+* CMTCONFIG:  Legacy environment variable for use with minervasoft job submissions
