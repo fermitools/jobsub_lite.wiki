@@ -45,7 +45,7 @@ In future (after jobsub_lite v1.3) we should change this to:
 
 which will let the soon-to-be stock condor_vault_storer work properly in the shared-account environment.
 As mentioned earlier,  the condor_vault_storer and jobsub_submit shipping with jobsub_lite v1.3 has a 
-compatability sectionadded which works with the current POMS behavior, so these changes do not need to 
+compatability section added which works with the current POMS behavior, so these changes do not need to 
 be made immediately, to wit:
 ```
 # putting this here for now, but POMS should do this for us -- mengel
