@@ -32,6 +32,7 @@ Analysis launches in POMS, which use the shared poms_launcher account, are curre
 * `export XDG_CACHE_HOME=/tmp/$EXPERIMENTER;`
 * `export BEARER_TOKEN_FILE=/tmp/token$UUID;`
 * `export HTGETTOKENOPTS="-a htvaultprod.fnal.gov -r default -i $EXPERIMENT --vaulttokeninfile=$SANDBOX/vt_$EXPERIMENTER_Analysis_$EXPERIMENTER --credkey=$EXPERIMENTER"; `
+
 In future (after jobsub_lite v1.3) we should change this to:
 * `cp $SANDBOX/vt_$EXPERIMENTER_Analysis_$EXPERIMENTER /tmp/vt_$UUID;`
 * `export CONDOR_VAULT_STORER_ID=$UUID;`
