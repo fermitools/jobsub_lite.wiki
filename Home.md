@@ -365,7 +365,7 @@ job ids, when the -submitter or -allusers arguments are specified, or
 when the current user is a queue superuser
 ```
 
-## jobsub_fetchlog
+### jobsub_fetchlog
 
 Gets the logfiles, etc. from a job submission, either as a gzipped tarfile, or copied to a specified destination directory.
 
@@ -406,7 +406,7 @@ general arguments:
   --support-email       jobsub_lite support email
 ```
 
-## jobsub_hold
+### jobsub_hold
 
 Flag  job as "held", preventing it from running until released with jobsub_release, or deleted.
 ```
@@ -458,7 +458,7 @@ also condor_hold arguments: [options] [constraints]
   -all                Hold all jobs (cannot be used with other constraints)
 ```
 
-## jobsub_release
+### jobsub_release
 
 Releases jobs held by jobsub_hold, or by condor daemnons or admins.
 
@@ -511,7 +511,7 @@ also condor_release arguments: [options] [constraints]
   -all                Release all jobs (cannot be used with other constraints)
 ```
   
-## jobsub_rm
+### jobsub_rm
 
 Remove a job from the batch queues.   This kills the job if it is running.
 ```
@@ -564,7 +564,7 @@ also condor_rm arguments: [options] [constraints]
   -all                Remove all jobs (cannot be used with other constraints)
 ```
 
-## jobsub_wait
+### jobsub_wait
 
     jobsub_wait cluster.proc@schedd
 
@@ -634,3 +634,5 @@ Examples:
 Transcribe an entire log to UTC timestamps:
     /usr/bin/condor_wait -all -echo:UTC logfile
 ```
+
+## Environment Variables Used By jobsub_lite
