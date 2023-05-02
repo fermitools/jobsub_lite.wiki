@@ -45,7 +45,12 @@ positional arguments:
 
 optional arguments:
   -h, --help            show this help message and exit
-  -c APPEND_CONDOR_REQUIREMENTS, --append-condor-requirements APPEND_CONDOR_REQUIREMENTS, --append_condor_requirements APPEND_CONDOR_REQUIREMENTS
+  --global-pool GLOBAL_POOL
+                        direct jobs/commands to a particular known global
+                        pool. Currently known pools are: dict_keys(['dune'])
+  --devserver           Use jobsubdevgpvm01 etc. to submit
+  -c APPEND_CONDOR_REQUIREMENTS, --append-condor-requirements APPEND_CONDOR_REQUIREMENTS, --append_condor_requirements 
+APPEND_CONDOR_REQUIREMENTS
                         append condor requirements
   --blacklist BLACKLIST
                         enusure that jobs do not land at these sites
