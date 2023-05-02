@@ -645,11 +645,10 @@ Transcribe an entire log to UTC timestamps:
 * JOBSUB_OUTPUT_URL:  HTTP endpoint used by jobsub_lite wrapper scripts to send job logs to at the end of a job.
 * JOBSUB_FETCHLOG_URL: HTTP endpoint used by jobsub_lite by default to fetch logs
 * CMTCONFIG:  Legacy environment variable for use with minervasoft job submissions
+* JOBSUB_POOL_MAP: JSON information for the --global-pool= command line option
+* JOBSUB_EXTRA_JOB_INFO: comma separated values to add as --job-info script command line options (option also added in #373)
+* JOBSUB_EXTRA_LINES: comma separated values to add as --lines options
+* JOBSUB_EXTRA_ENVIRONMENT: comma separated values to add as extra --environment options
 
-### possible additions
-* pull #376
-  * JOBSUB_POOL_MAP: JSON information for the --global-pool= command line option
-* pull #373 (upcoming release 1.3)
-  * JOBSUB_EXTRA_JOB_INFO: comma separated values to add as --job-info script command line options (option also added in #373)
-  * JOBSUB_EXTRA_LINES: comma separated values to add as --lines options
-  * JOBSUB_EXTRA_ENVIRONMENT: comma separated values to add as extra --environment options
+### Planned additions
+* Possible environment variable to set RCDS/PNFS dropbox default (in case of RCDS outage, for example)
