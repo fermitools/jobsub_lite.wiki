@@ -7,7 +7,7 @@ Coming soon
 ## Building a new jobsub_lite release
 
 0. Update the release notes (https://fifewiki.fnal.gov/wiki/Jobsub_lite_Release_notes)
-1. Ensure that you have the latest master branch. Assuming that the git remote here (https://github.com/marcmengel/jobsub_lite) is called "upstream" in a developer's copy of the repository:
+1. Ensure that you have the latest master branch. Assuming that the git remote here (https://github.com/fermitools/jobsub_lite) is called "upstream" in a developer's copy of the repository:
 ```
 git fetch upstream
 git checkout master
