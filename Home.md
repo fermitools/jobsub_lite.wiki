@@ -7,7 +7,7 @@ jobsub_lite is a wrapper for Condor job submission, intended to be backwards com
 
 There is Fermilab-facing documentation being provided in the  [Jobsub Lite](https://fifewiki.fnal.gov/wiki/Jobsub_Lite) page of the [Fife Wiki](https://fifewiki.fnal.gov/wiki)
 
-## Commands
+# Commands
 
 ## jobsub_submit
 
