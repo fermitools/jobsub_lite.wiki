@@ -3,13 +3,13 @@
 
 jobsub_lite is a wrapper for Condor job submission, intended to be backwards compatible with the actively used options of the past Fermilab jobsub tools, while being smaller and easier to maintain, and handling new requirements (i.e SciTokens authentication, etc.)
 
-## User Documentation
+# User Documentation
 
-There is public-facing documentation being provided in the  [Jobsub Lite](https://fifewiki.fnal.gov/wiki/Jobsub_Lite) page of the [Fife Wiki](https://fifewiki.fnal.gov/wiki)
+There is Fermilab-facing documentation being provided in the  [Jobsub Lite](https://fifewiki.fnal.gov/wiki/Jobsub_Lite) page of the [Fife Wiki](https://fifewiki.fnal.gov/wiki)
 
 ## Commands
 
-### jobsub_submit
+## jobsub_submit
 
 Submits a new job or group of jobs into the batch system, where they will run and let you collect the output later,
 with condor_transfer_data or jobsub_fetchlog.
@@ -238,7 +238,7 @@ general arguments:
   --support-email       jobsub_lite support email
 ```
 
-### jobsub_q
+## jobsub_q
 
 Shows the queue of jobs you (or others) have submitted, and their status etc. 
 
@@ -369,7 +369,7 @@ job ids, when the -submitter or -allusers arguments are specified, or
 when the current user is a queue superuser
 ```
 
-### jobsub_fetchlog
+## jobsub_fetchlog
 
 Gets the logfiles, etc. from a job submission, either as a gzipped tarfile, or copied to a specified destination directory.
 
@@ -410,7 +410,7 @@ general arguments:
   --support-email       jobsub_lite support email
 ```
 
-### jobsub_hold
+## jobsub_hold
 
 Flag  job as "held", preventing it from running until released with jobsub_release, or deleted.
 ```
@@ -462,7 +462,7 @@ also condor_hold arguments: [options] [constraints]
   -all                Hold all jobs (cannot be used with other constraints)
 ```
 
-### jobsub_release
+## jobsub_release
 
 Releases jobs held by jobsub_hold, or by condor daemnons or admins.
 
@@ -515,7 +515,7 @@ also condor_release arguments: [options] [constraints]
   -all                Release all jobs (cannot be used with other constraints)
 ```
   
-### jobsub_rm
+## jobsub_rm
 
 Remove a job from the batch queues.   This kills the job if it is running.
 ```
@@ -568,7 +568,7 @@ also condor_rm arguments: [options] [constraints]
   -all                Remove all jobs (cannot be used with other constraints)
 ```
 
-### jobsub_wait
+## jobsub_wait
 
     jobsub_wait cluster.proc@schedd
 
@@ -639,7 +639,7 @@ Transcribe an entire log to UTC timestamps:
     /usr/bin/condor_wait -all -echo:UTC logfile
 ```
 
-## Environment Variables Used By jobsub_lite
+# Environment Variables Used By jobsub_lite
 
 * BEARER_TOKEN_FILE: The path to a valid bearer (access) token file for the user
 * X509_USER_PROXY:  The path to a valid VOMS-extended X509 proxy certificate for the user
@@ -654,5 +654,5 @@ Transcribe an entire log to UTC timestamps:
 * JOBSUB_EXTRA_LINES: comma separated values to add as --lines options
 * JOBSUB_EXTRA_ENVIRONMENT: comma separated values to add as extra --environment options
 
-### Planned additions
+## Planned additions
 * Possible environment variable to set RCDS/PNFS dropbox default (in case of RCDS outage, for example)
