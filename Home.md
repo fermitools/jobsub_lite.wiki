@@ -15,12 +15,16 @@ Submits a new job or group of jobs into the batch system, where they will run an
 with condor_transfer_data or jobsub_fetchlog.
 
 ```
-usage: jobsub_submit [-h] [-G GROUP] [--role ROLE] [--subgroup SUBGROUP]
-                     [--verbose VERBOSE] [--debug] [--version]
-                     [--support-email] [-c APPEND_CONDOR_REQUIREMENTS]
-                     [--blacklist BLACKLIST] [-r R] [-i I] [-t T]
+usage: jobsub_submit [-h] [--auth-methods AUTH_METHODS] [-G GROUP]
+                     [--global-pool GLOBAL_POOL] [--role ROLE]
+                     [--subgroup SUBGROUP] [--verbose VERBOSE] [--debug]
+                     [--devserver] [--version] [--support-email]
+                     [--job-info JOB_INFO] [-c APPEND_CONDOR_REQUIREMENTS]
+                     [--blocklist BLOCKLIST] [-r R] [-i I] [-t T]
                      [--cmtconfig CMTCONFIG] [--cpu CPU] [--dag]
-                     [--dataset-definition DATASET_DEFINITION] [--disk DISK]
+                     [--dataset-definition DATASET_DEFINITION]
+                     [--dd-percentage DD_PERCENTAGE]
+                     [--dd-extra-dataset DD_EXTRA_DATASET] [--disk DISK]
                      [-d tag dir] [--email-to EMAIL_TO] [-e ENVIRONMENT]
                      [--expected-lifetime EXPECTED_LIFETIME] [-f INPUT_FILE]
                      [--generate-email-summary] [-L LOG_FILE] [-l LINES]
@@ -34,8 +38,7 @@ usage: jobsub_submit [-h] [-G GROUP] [--role ROLE] [--subgroup SUBGROUP]
                      [--skip-check SKIP_CHECK] [--tar_file_name TAR_FILE_NAME]
                      [--tarball-exclusion-file TARBALL_EXCLUSION_FILE]
                      [--timeout TIMEOUT] [--use-cvmfs-dropbox]
-                     [--use-pnfs-dropbox] [--devserver]
-                     [--site SITE | --onsite | --offsite]
+                     [--use-pnfs-dropbox] [--site SITE | --onsite | --offsite]
                      [--singularity-image SINGULARITY_IMAGE | --no-singularity]
                      [executable] ...
 
@@ -47,12 +50,15 @@ optional arguments:
   -h, --help            show this help message and exit
   --global-pool GLOBAL_POOL
                         direct jobs/commands to a particular known global
-                        pool. Currently known pools are: dict_keys(['dune'])
-  -c APPEND_CONDOR_REQUIREMENTS, --append-condor-requirements APPEND_CONDOR_REQUIREMENTS, --append_condor_requirements 
-APPEND_CONDOR_REQUIREMENTS
+                        pool.Currently known pools are: dune
+  --devserver           Use jobsubdevgpvm01 etc. to submit
+  --job-info JOB_INFO   script to call with jobid and command line when job is
+                        submitted
+  -c APPEND_CONDOR_REQUIREMENTS, --append_condor_requirements APPEND_CONDOR_REQUIREMENTS, --append-condor-requirements APPEND_CONDOR_REQUIREMENTS
                         append condor requirements
-  --blacklist BLACKLIST
-                        enusure that jobs do not land at these sites
+  --blocklist BLOCKLIST, --blacklist BLOCKLIST
+                        ensure that jobs do not land at these (comma-
+                        separated) sites
   -r R                  Experiment release version
   -i I                  Experiment release dir
   -t T                  Experiment test release dir
@@ -64,6 +70,12 @@ APPEND_CONDOR_REQUIREMENTS
   --dataset-definition DATASET_DEFINITION, --dataset_definition DATASET_DEFINITION, --dataset DATASET_DEFINITION
                         SAM dataset definition used in a Directed Acyclic
                         Graph (DAG)
+  --dd-percentage DD_PERCENTAGE
+                        percentage to apply to SAM dataset size for --dataset-
+                        definition start job.
+  --dd-extra-dataset DD_EXTRA_DATASET
+                        SAM dataset definition start script extra dataset to
+                        check as staged. You can add multiple of them.
   --disk DISK           Request worker nodes have at least NUMBER[UNITS] of
                         disk space. If UNITS is not specified default is 'KB'
                         (a typo in earlier versions said that default was
@@ -111,7 +123,13 @@ APPEND_CONDOR_REQUIREMENTS
                         be copied to $CONDOR_DIR_INPUT/file.xxx Specify as
                         many -f INPUT_FILE_1 -f INPUT_FILE_2 args as you need.
                         To copy file at submission time instead of run time,
-                        use -f dropbox://INPUT_FILE to copy the file.
+                        use -f dropbox://INPUT_FILE to copy the file. If -f is
+                        used without the dropbox:// URI, for example -f
+                        /path/to/myfile, then the file (/path/to/myfile in
+                        this example) MUST be grid-accessible via ifdh. For
+                        more information, please see
+                        https://github.com/fermitools/jobsub_lite/wiki/File-
+                        Transfers-in-jobsub-lite
   --generate-email-summary
                         generate and mail a summary report of
                         completed/failed/removed jobs in a DAG
@@ -128,9 +146,9 @@ APPEND_CONDOR_REQUIREMENTS
   -Q, --mail_never, --mail-never
                         never send mail about job results (default)
   --mail_on_error, --mail-on-error
-                        never send mail about job results (default)
+                        send mail about job results if job fails
   --mail_always, --mail-always
-                        never send mail about job results (default)
+                        send mail about job results
   --maxConcurrent MAXCONCURRENT
                         max number of jobs running concurrently at given time.
                         Use in conjunction with -N option to protect a shared
@@ -174,7 +192,7 @@ APPEND_CONDOR_REQUIREMENTS
   --skip-check SKIP_CHECK
                         Skip checks that jobsub_lite does by default. Add as
                         many --skip-check flags as desired. Available checks
-                        are ['rcds'].Example: --skip-check rcds
+                        are ['rcds']. Example: --skip-check rcds
   --tar_file_name TAR_FILE_NAME, --tar-file-name TAR_FILE_NAME
                         dropbox://PATH/TO/TAR_FILE tardir://PATH/TO/DIRECTORY
                         specify TAR_FILE or DIRECTORY to be transferred to
@@ -195,7 +213,10 @@ APPEND_CONDOR_REQUIREMENTS
                         etc. and $INPUT_TAR_FILE_1, $INPUT_TAR_FILE_2, etc. We
                         note here that with this flag, it is recommended to
                         use the $INPUT_TAR_DIR_LOCAL environment variable,
-                        rather than $INPUT_TAR_FILE
+                        rather than $INPUT_TAR_FILE For more information,
+                        please see
+                        https://github.com/fermitools/jobsub_lite/wiki/File-
+                        Transfers-in-jobsub-lite
   --tarball-exclusion-file TARBALL_EXCLUSION_FILE
                         File with patterns to exclude from tarffile creation
   --timeout TIMEOUT     kill user job if still running after NUMBER[UNITS] of
@@ -203,7 +224,6 @@ APPEND_CONDOR_REQUIREMENTS
                         for minutes, `h' for hours or `d' h for days.
   --use-cvmfs-dropbox   use cvmfs for dropbox (default is cvmfs)
   --use-pnfs-dropbox    use pnfs resilient for dropbox (default is cvmfs)
-  --devserver           Use jobsubdevgpvm01 etc. to submit
   --site SITE           submit jobs to these (comma-separated) sites
   --onsite, --onsite-only
                         run jobs locally only;
@@ -222,6 +242,12 @@ APPEND_CONDOR_REQUIREMENTS
                         job will run outside a singularity container.
 
 general arguments:
+  --auth-methods AUTH_METHODS
+                        Authorization method to use for job management.
+                        Multiple values should be given in a comma-separated
+                        list, e.g. "token,proxy".Currently supported methods
+                        are ['token', 'proxy']. The current infrastructure
+                        requires the following auth methods: ['token']
   -G GROUP, --group GROUP
                         Group/Experiment/Subgroup for priorities and
                         accounting
