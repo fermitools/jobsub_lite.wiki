@@ -23,7 +23,7 @@ Both `-f` and `--tar-file-name` can be used multiple times and in combination wi
 * To have a tarball unpacked in the job automatically, users will need to use the `--tar-file-name` flag.  `jobsub_submit --tar-file-name dropbox:///x/y/z.tar` unpacks the tarfile for you.  Using this will transfer `z.tar` to `$INPUT_TAR_FILE` in the job, and unpack the contents of `z.tar` into the same directory in which `$INPUT_TAR_FILE` resides.
 * jobsub_lite can also tar up a directory for you, using the `tardir` URI with `--tar-file-name`.  `jobsub_submit --tar-file-name tardir:///path/to/mydir` will pack up `/path/to/mydir` as a tarfile, upload it to the dropbox, and unpack it in the job into the same directory in which `$INPUT_TAR_FILE` resides. However....
 * In the job, `$CONDOR_DIR_INPUT` has a symlink to the unpacked tarball with the correct name 
-* `dirname($INPUT_TAR_FILE)` always contains the unwrapped tarball, either directly, or via symlinks.
+* `dirname($INPUT_TAR_FILE)` always contains the unpacked tarball, either directly, or via symlinks.
 
 # Dropbox Mechanisms
 ## How it works
