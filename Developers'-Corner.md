@@ -28,7 +28,7 @@ If you have the correct permissions for the jobsub_lite_config repo and `ssh-age
 4.  From the root directory, run `make`.  This will set the version correctly throughout the code according to the change made in the previous step, build the RPM, and clean up the build artifacts (aside from the RPM itself).
 5.  Commit the change and tag the release
 
-a.  First, the config submodule:
+    a.  First, the config submodule:
 ```
 cd jobsub_lite/config
 git checkout main
@@ -37,7 +37,7 @@ git commit
 git push origin main  # Assumes that no changes have been made to the git remote configuration locally
 ```
 
-b.  Next, the main repository:
+    b.  Next, the main repository:
 ```
 cd jobsub_lite
 git add config Makefile lib/version.py 
@@ -49,4 +49,17 @@ git push upstream <TAG>  # direct push to upstream.  Again, only maintainers can
 
 6.  Create a release using github's Releases feature.  Make sure to include the release notes (they should be identical to the fifewiki release notes).
 
-7.  Deploy the RPM wherever necessary (the RPM repository, test machines, etc.)
+7.  At this point, if you need to create an RPM on a different platform (for example, if the previous steps were done on an SL7 machine, and you need to create an AL9 RPM):
+
+    a.  Navigate to that machine, and pull down the new code changes:
+```
+cd jobsub_lite
+git fetch upstream
+git checkout master
+git merge --ff-only upstream/master
+git submodule update
+```
+
+    b.  After verifying that git has checked out the correct commit for the submodule, run `make` from the root directory, as in step 4 to create the RPM.
+
+7.  Deploy the RPM(s) wherever necessary (the RPM repository, test machines, etc.)
