@@ -62,4 +62,4 @@ git submodule update
 
 b.  After verifying that git has checked out the correct commit for the submodule, run `make` from the root directory, as in step 4 to create the RPM.
 
-7.  Deploy the RPM(s) wherever necessary (the RPM repository, test machines, etc.)
+8.  Deploy the RPM(s) wherever necessary (the RPM repository, test machines, etc.)
