@@ -21,7 +21,7 @@ Make sure, as well, that you have the proper config submodule.  Run
 git submodule update
 ```
 
-If you have the correct permissions for the jobsub_lite_config repo and `ssh-agent` running on your dev machine, it should checkout the proper commit of the submodule.
+If you have the correct permissions for the jobsub_lite_config repo and `ssh-agent` running on your dev machine, it should checkout the proper commit of the submodule.  You can check the currently-checked out submodule commit hash with `git submodule status`.
 
 2. Run unit tests
 3.  In the Makefile in the root directory, change the version.  This change will be picked up during the build process (controlled by the Makefile) by the appropriate files.
