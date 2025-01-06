@@ -671,6 +671,7 @@ Transcribe an entire log to UTC timestamps:
 * X509_USER_PROXY:  The path to a valid VOMS-extended X509 proxy certificate for the user
 * HTGETTOKENOPTS: Options to pass to underlying token-obtaining/storing code (htgettoken)
 * GROUP/JOBSUB_GROUP:  Experiment/group used to run jobsub_lite commands.  Either this must be set or the -G must be passed for all commands
+* JOBSUB_AUTH_METHODS: Supply a comma-separated list of authentication/authorization methods for jobsub to use to submit jobs.  Currently, supported auth methods are 'token' and 'proxy', with the default being 'token,proxy'.  This can be overridden by the --auth-methods flag.
 * JOBSUB_DROPBOX_SERVER_LIST:  A space-separated list of servers hostnames for jobsub_lite to query for the RCDS dropbox API endpoints
 * JOBSUB_OUTPUT_URL:  HTTP endpoint used by jobsub_lite wrapper scripts to send job logs to at the end of a job.
 * JOBSUB_FETCHLOG_URL: HTTP endpoint used by jobsub_lite by default to fetch logs
