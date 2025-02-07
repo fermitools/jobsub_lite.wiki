@@ -672,6 +672,7 @@ Transcribe an entire log to UTC timestamps:
 * HTGETTOKENOPTS: Options to pass to underlying token-obtaining/storing code (htgettoken)
 * GROUP/JOBSUB_GROUP:  Experiment/group used to run jobsub_lite commands.  Either this must be set or the -G must be passed for all commands
 * JOBSUB_AUTH_METHODS: Supply a comma-separated list of authentication/authorization methods for jobsub to use to submit jobs.  Currently, supported auth methods are 'token' and 'proxy', with the default being 'token,proxy'.  This can be overridden by the --auth-methods flag.
+* JOBSUB_REQUIRED_AUTH_METHODS: Supply a comma-separated list of authentication/authorization methods that must be used to submit jobs. These methods can be provided through the --auth-methods flag or the JOBSUB_AUTH_METHODS environment variable. If JOBSUB_REQUIRED_AUTH_METHODS is not set, the current default required auth method is 'token'.
 * JOBSUB_DROPBOX_SERVER_LIST:  A space-separated list of servers hostnames for jobsub_lite to query for the RCDS dropbox API endpoints
 * JOBSUB_OUTPUT_URL:  HTTP endpoint used by jobsub_lite wrapper scripts to send job logs to at the end of a job.
 * JOBSUB_FETCHLOG_URL: HTTP endpoint used by jobsub_lite by default to fetch logs
@@ -680,6 +681,7 @@ Transcribe an entire log to UTC timestamps:
 * JOBSUB_EXTRA_JOB_INFO: comma separated values to add as --job-info script command line options (option also added in #373)
 * JOBSUB_EXTRA_LINES: comma separated values to add as --lines options
 * JOBSUB_EXTRA_ENVIRONMENT: comma separated values to add as extra --environment options
+* JOBSUB_MANAGED_TOKEN (coming in 1.10): Setting this variable to any value that isn't "" or any capitalization of "False", "No", or "0" will indicate to jobsub_submit that it should attempt to not run condor_vault_storer unless necessary.  More documentation to follow when 1.10 is released.
 
 ## Planned additions
 * Possible environment variable to set RCDS/PNFS dropbox default (in case of RCDS outage, for example)
