@@ -31,7 +31,7 @@ usage: jobsub_submit [-h] [--auth-methods AUTH_METHODS] [-G GROUP]
                      [--need-storage-modify NEED_STORAGE_MODIFY]
                      [--need-scope NEED_SCOPE] [--project-name PROJECT_NAME]
                      [-Q] [--mail_on_error] [--mail_always]
-                     [--maxConcurrent MAXCONCURRENT] [--memory MEMORY] [-N N]
+                     [--maxConcurrent MAXCONCURRENT] [--managed-token] [--memory MEMORY] [-N N]
                      [-n] [--no-env-cleanup] [--OS OS]
                      [--overwrite-condor-requirements OVERWRITE_CONDOR_REQUIREMENTS]
                      [--resource-provides RESOURCE_PROVIDES]
@@ -167,6 +167,9 @@ optional arguments:
                         each individual job will have a unique and sequential
                         $JOBSUBJOBSECTION. Scripts may need modification to
                         take this into account
+  --managed-token       Will attempt to bypass calling condor_vault_storer during job
+                        submission. Assumes that vault token is managed externally, so
+                        condor_vault_storer will only be called once every six days.
   --memory MEMORY       Request worker nodes have at least NUMBER[UNITS] of
                         memory. If UNITS is not specified default is 'MB'.
                         Allowed values for UNITS are 'KB','MB','GB', and 'TB'
@@ -681,7 +684,7 @@ Transcribe an entire log to UTC timestamps:
 * JOBSUB_EXTRA_JOB_INFO: comma separated values to add as --job-info script command line options (option also added in #373)
 * JOBSUB_EXTRA_LINES: comma separated values to add as --lines options
 * JOBSUB_EXTRA_ENVIRONMENT: comma separated values to add as extra --environment options
-* JOBSUB_MANAGED_TOKEN (coming in 1.10): Setting this variable to any value that isn't "" or any capitalization of "False", "No", or "0" will indicate to jobsub_submit that it should attempt to not run condor_vault_storer unless necessary.  More documentation to follow when 1.10 is released.
+* JOBSUB_MANAGED_TOKEN: Setting this variable to any value that isn't "" or any capitalization of "False", "No", or "0" will indicate to jobsub_submit that it should attempt to not run condor_vault_storer unless necessary.  More documentation to follow when 1.10 is released.
 
 ## Planned additions
 * Possible environment variable to set RCDS/PNFS dropbox default (in case of RCDS outage, for example)
