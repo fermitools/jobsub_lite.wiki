@@ -40,7 +40,7 @@ is that job submission time speeds up.
 
 This feature is available for jobsub_lite 1.10 and later.
 
-## Ways to activate managed-token flag/mode {#ways_to_activate_managed_token_flagmode}
+## Ways to activate managed-token flag/mode
 
 There are two ways to use this feature:
 
@@ -69,7 +69,7 @@ that, all of their job submissions on the same machine with the same set
 of requested token scopes will skip the step to run
 `condor_vault_storer` command.
 
-## More information about implementation {#more_information_about_implementation}
+## More information about implementation
 
 This feature was implemented in PRs #597, #598, and #603 in the
 [jobsub_lite](https://github.com/fermitools/jobsub_lite) github
