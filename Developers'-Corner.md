@@ -44,12 +44,23 @@ git add config Makefile lib/version.py
 git commit
 git push upstream master    # direct push to upstream, since we're changing the version number and nothing else.  Only maintainers of upstream can do this step
 git tag <version>
-git push upstream <TAG>  # direct push to upstream.  Again, only maintainers can do this
+git push upstream <version>  # direct push to upstream.  Again, only maintainers can do this
 ```
 
 6.  Create a release using github's Releases feature.  Make sure to include the release notes (they should be identical to the fifewiki release notes).
 
-7.  At this point, if you need to create an RPM on a different platform (for example, if the previous steps were done on an SL7 machine, and you need to create an AL9 RPM):
+7a. From here on, we want any patches to be applied to code that only includes commits up to the tagged release.  To facilitate this, create a new branch from the new tag, and push it to github:
+
+```
+git fetch upstream
+git checkout <TAG>
+git checkout -b <TAG>-release     # e.g. git checkout -b 1.11-release
+git push upstream <TAG>-release    # only maintainers can do this
+```
+
+7b. Any patches that need to go into this release series need to be merged into `<TAG>-release` and possibly `master`. This may require two PRs. 
+
+8.  At this point, if you need to create an RPM on a different platform (for example, if the previous steps were done on an SL7 machine, and you need to create an AL9 RPM):
 
 a.  Navigate to that machine, and pull down the new code changes:
 ```
@@ -62,4 +73,4 @@ git submodule update
 
 b.  After verifying that git has checked out the correct commit for the submodule, run `make` from the root directory, as in step 4 to create the RPM.
 
-8.  Deploy the RPM(s) wherever necessary (the RPM repository, test machines, etc.)
+9.  Deploy the RPM(s) wherever necessary (the RPM repository, test machines, etc.)
