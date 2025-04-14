@@ -35,6 +35,8 @@ git checkout main
 git add spec/jobsub_lite.spec
 git commit
 git push origin main  # Assumes that no changes have been made to the git remote configuration locally
+git tag <version>
+git push origin <version>
 ```
 
 b.  Next, the main repository:
